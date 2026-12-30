@@ -1,0 +1,2786 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>برنامه‌ریز هوشمند دانش‌آموز | دبیرستان دوره اول دخترانه سادات</title>
+
+  <!-- فونت وزیرمتن از Google Fonts با fallback استاندارد فارسی -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       متغیرهای طراحی و پالت رنگی (تم روشن و تم تیره)
+       ========================================================================== */
+    :root {
+      --font-sans: 'Vazirmatn', 'Vazir', 'IRANSans', 'Tahoma', 'Segoe UI', sans-serif;
+
+      /* رنگ‌های پس‌زمینه و سطوح */
+      --bg-body: #f7f5fc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f2eefb;
+      --bg-hover: #ece6fa;
+      --bg-glass: rgba(255, 255, 255, 0.88);
+
+      /* رنگ‌های متنی */
+      --text-primary: #1f1933;
+      --text-secondary: #5c5475;
+      --text-muted: #8b83a3;
+
+      /* رنگ اصلی: یاسی / بنفش ملایم */
+      --primary: #7c3aed;
+      --primary-soft: #ede9fe;
+      --primary-hover: #6d28d9;
+      --primary-border: #ddd6fe;
+
+      /* رنگ مکمل: فیروزه‌ای / زمردی */
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --accent-text: #0f766e;
+
+      /* وضعیت‌ها */
+      --success: #10b981;
+      --success-soft: #d1fae5;
+      --warning: #f59e0b;
+      --warning-soft: #fef3c7;
+      --danger: #ef4444;
+      --danger-soft: #fee2e2;
+
+      /* حاشیه‌ها و سایه‌ها */
+      --border-color: #e7e2f5;
+      --shadow-sm: 0 2px 8px rgba(76, 29, 149, 0.04);
+      --shadow-md: 0 8px 24px rgba(76, 29, 149, 0.07);
+      --shadow-lg: 0 16px 40px rgba(76, 29, 149, 0.12);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #110e1c;
+      --bg-surface: #1b162b;
+      --bg-subtle: #241e38;
+      --bg-hover: #2e2647;
+      --bg-glass: rgba(27, 22, 43, 0.88);
+
+      --text-primary: #f3f0ff;
+      --text-secondary: #bfb7d9;
+      --text-muted: #8b81ab;
+
+      --primary: #a78bfa;
+      --primary-soft: rgba(167, 139, 250, 0.16);
+      --primary-hover: #8b5cf6;
+      --primary-border: rgba(167, 139, 250, 0.3);
+
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.15);
+      --accent-text: #5eead4;
+
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.15);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+
+      --border-color: #2f2847;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       تنظیمات پایه و ریست
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.06), transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(20, 184, 166, 0.06), transparent 30%);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+      transition: background-color var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ایزوله کردن اعداد/عبارات لاتین */
+    .ltr-iso {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* اسکرول‌بار ظریف */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary-border);
+      border-radius: 99px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       هدر چسبنده (Sticky Header)
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+
+    .brand-subtitle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .autosave-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 0.73rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .autosave-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
+    }
+
+    .autosave-pill.saving .autosave-dot {
+      background: var(--warning);
+      animation: pulse 0.9s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* دکمه‌های استاندارد */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.22);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover {
+      filter: brightness(0.94);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: var(--primary-border);
+    }
+
+    .btn-ghost {
+      color: var(--text-secondary);
+      padding: 7px 10px;
+    }
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .btn-danger-soft:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ==========================================================================
+       نوار خلاصه وضعیت و ناوبری تب‌ها
+       ========================================================================== */
+    .main-content {
+      padding: 24px 0 64px;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.purple { background: var(--primary-soft); color: var(--primary); }
+    .stat-icon.teal   { background: var(--accent-soft); color: var(--accent-text); }
+    .stat-icon.amber  { background: var(--warning-soft); color: var(--warning); }
+    .stat-icon.green  { background: var(--success-soft); color: var(--success); }
+
+    .stat-info {
+      min-width: 0;
+    }
+    .stat-label {
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    /* ناوبری تب‌ها */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: max-content;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), #6d28d9);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.25);
+    }
+
+    .tab-badge {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .tab-btn:not(.active) .tab-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlideIn 0.28s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       کارت‌ها و بخش‌های عمومی
+       ========================================================================== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-title-wrap h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title-wrap p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* فیلدهای فرم */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .col-12 { grid-column: span 12; }
+    .col-6  { grid-column: span 6; }
+    .col-4  { grid-column: span 4; }
+    .col-3  { grid-column: span 3; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+      background: var(--bg-surface);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    /* ==========================================================================
+       بخش ۱: برنامه هفتگی تعاملی
+       ========================================================================== */
+    .day-filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: all var(--transition);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--primary-border);
+      color: var(--text-primary);
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .schedule-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      background: var(--bg-surface);
+    }
+
+    .schedule-table th {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 13px 14px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .schedule-table th:first-child {
+      text-align: right;
+      width: 130px;
+    }
+
+    .schedule-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border-color);
+      border-left: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    .schedule-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .schedule-table td:last-child {
+      border-left: none;
+    }
+
+    .day-cell {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      background: rgba(124, 58, 237, 0.025);
+    }
+
+    .day-cell-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .subject-tile {
+      width: 100%;
+      text-align: right;
+      padding: 12px 13px;
+      border-radius: 13px;
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all var(--transition);
+      position: relative;
+    }
+
+    .subject-tile:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subject-tile.extra-period {
+      border-style: dashed;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .subject-tile.extra-period:hover {
+      background: var(--accent-soft);
+      filter: brightness(0.97);
+    }
+
+    .subject-name-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .subject-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .subject-meta {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+
+    .extra-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      width: fit-content;
+      margin-top: 2px;
+    }
+
+    .task-dot-badge {
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(124, 58, 237, 0.28);
+      flex-shrink: 0;
+    }
+
+    .task-plus-hint {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      opacity: 0.6;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .subject-tile:hover .task-plus-hint {
+      opacity: 1;
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .schedule-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       بخش ۲: مدیریت تکالیف و یادداشت‌ها
+       ========================================================================== */
+    .homework-layout {
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .progress-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.4s ease;
+    }
+
+    .filters-bar {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .homework-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hw-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      transition: all var(--transition);
+    }
+
+    .hw-item:hover {
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hw-item.completed {
+      opacity: 0.68;
+      background: var(--bg-subtle);
+    }
+
+    .hw-item.completed .hw-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .custom-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--primary-border);
+      background: var(--bg-body);
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+      flex-shrink: 0;
+      transition: all var(--transition);
+      color: #fff;
+    }
+
+    .custom-check.checked {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .hw-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hw-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hw-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .badges-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+    }
+
+    .badge-subject { background: var(--primary-soft); color: var(--primary); }
+    .badge-type    { background: var(--accent-soft); color: var(--accent-text); }
+    .badge-low     { background: var(--bg-subtle); color: var(--text-secondary); }
+    .badge-medium  { background: var(--warning-soft); color: var(--warning); }
+    .badge-urgent  { background: var(--danger-soft); color: var(--danger); }
+    .badge-date    { background: var(--bg-body); border: 1px solid var(--border-color); color: var(--text-secondary); }
+
+    .hw-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      white-space: pre-line;
+    }
+
+    .hw-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       بخش ۳: برنامه امتحانی پیشنهادی و برنامه‌ساز هوشمند
+       ========================================================================== */
+    .exam-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .exam-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    .exam-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.86rem;
+    }
+
+    .exam-table th {
+      background: var(--bg-subtle);
+      padding: 11px 12px;
+      text-align: right;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .exam-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    .exam-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .exam-date-input {
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      font-size: 0.8rem;
+      max-width: 145px;
+    }
+
+    .exam-jalali-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--accent-text);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .difficulty-select {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      font-size: 0.8rem;
+    }
+
+    .timeline-day-group {
+      margin-bottom: 18px;
+    }
+
+    .timeline-day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .review-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-bottom: 8px;
+      transition: all var(--transition);
+    }
+
+    .review-card.done {
+      opacity: 0.65;
+      border-color: var(--success-soft);
+    }
+
+    .review-card.done .review-title {
+      text-decoration: line-through;
+    }
+
+    .review-title {
+      font-size: 0.87rem;
+      font-weight: 700;
+    }
+
+    .review-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       Empty State، مودال و Toast
+       ========================================================================== */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      border: 1.5px dashed var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-body);
+    }
+
+    .empty-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+    }
+
+    .empty-state h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      max-width: 340px;
+      margin: 0 auto 16px;
+    }
+
+    /* مودال */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 14, 28, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      animation: popUp 0.22s ease;
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-header h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .modal-existing-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .modal-mini-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      font-size: 0.83rem;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    /* فوتر */
+    .app-footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-surface);
+    }
+
+    /* ==========================================================================
+       واکنش‌گرایی (تبلت و موبایل)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .summary-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .homework-layout,
+      .exam-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 14px; }
+      .summary-strip { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .stat-card { padding: 12px; }
+      .filters-bar { grid-template-columns: 1fr; }
+      .col-6, .col-4, .col-3 { grid-column: span 12; }
+      .card { padding: 16px; border-radius: var(--radius-md); }
+      .brand-text h1 { font-size: 0.95rem; }
+      .btn-label-hide-sm { display: none; }
+    }
+
+    /* ==========================================================================
+       استایل تمیز چاپ (Print CSS) برای نصب برنامه روی میز مطالعه
+       ========================================================================== */
+    .print-only-header {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 12mm;
+      }
+
+      body {
+        background: #fff !important;
+        color: #111 !important;
+        font-size: 11pt;
+      }
+
+      .app-header,
+      .summary-strip,
+      .tabs-bar,
+      .no-print,
+      .app-footer,
+      .modal-backdrop,
+      .toast-container {
+        display: none !important;
+      }
+
+      .tab-panel {
+        display: none !important;
+      }
+
+      body.print-mode-schedule #panel-schedule {
+        display: block !important;
+      }
+
+      body.print-mode-exams #panel-exams {
+        display: block !important;
+      }
+
+      .print-only-header {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #333;
+      }
+
+      .card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .schedule-table-wrap, .exam-table-wrap {
+        overflow: visible !important;
+        border: 1.5px solid #333 !important;
+      }
+
+      .schedule-table, .exam-table {
+        min-width: 100% !important;
+      }
+
+      .schedule-table th, .schedule-table td,
+      .exam-table th, .exam-table td {
+        border: 1px solid #666 !important;
+        color: #000 !important;
+      }
+
+      .subject-tile {
+        border: none !important;
+        background: transparent !important;
+        padding: 4px !important;
+        box-shadow: none !important;
+      }
+
+      .task-dot-badge, .task-plus-hint {
+        display: none !important;
+      }
+
+      .exam-timeline-col {
+        display: none !important;
+      }
+      .exam-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+</head>
+<body class="print-mode-schedule">
+
+  <!-- ========================================================================
+       هدر چسبنده
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">س</div>
+          <div class="brand-text">
+            <h1>دبیرستان دوره اول دخترانه سادات</h1>
+            <div class="brand-subtitle">
+              <span>دستیار هوشمند برنامه هفتگی، تکالیف و امتحانات</span>
+              <span id="autosaveStatus" class="autosave-pill" role="status" aria-live="polite">
+                <span class="autosave-dot"></span>
+                <span id="autosaveText">ذخیره خودکار فعال</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="btnExportJson" class="btn btn-outline btn-sm" title="دریافت فایل پشتیبان JSON">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="btn-label-hide-sm">خروجی پشتیبان</span>
+          </button>
+
+          <label for="inputImportJson" class="btn btn-outline btn-sm" title="بازیابی اطلاعات از فایل JSON" style="cursor: pointer;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span class="btn-label-hide-sm">ورودی پشتیبان</span>
+          </label>
+          <input id="inputImportJson" type="file" accept="application/json,.json" hidden />
+
+          <button id="btnThemeToggle" class="btn btn-outline icon-btn" title="تغییر تم روشن / تیره" aria-label="تغییر تم">
+            <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+
+      <!-- کارت‌های خلاصه سریع -->
+      <section class="summary-strip" aria-label="خلاصه وضعیت تحصیلی">
+        <div class="stat-card">
+          <div class="stat-icon purple">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">امروز</div>
+            <div class="stat-value" id="statTodayDate">—</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon amber">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">تکالیف فعال</div>
+            <div class="stat-value" id="statActiveTasks">۰ مورد</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon teal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">نزدیک‌ترین امتحان</div>
+            <div class="stat-value" id="statNextExam">—</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">پیشرفت مرور امتحانات</div>
+            <div class="stat-value" id="statReviewProgress">۰٪</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- نوار تب‌های اصلی -->
+      <nav class="tabs-bar" role="tablist" aria-label="بخش‌های اصلی">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="schedule">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="22" x2="9" y2="10"/></svg>
+          <span>برنامه هفتگی</span>
+        </button>
+
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="homework">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>تکالیف و یادداشت‌ها</span>
+          <span class="tab-badge" id="badgeHomeworkCount">۰</span>
+        </button>
+
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="exams">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>برنامه‌ساز امتحانات</span>
+          <span class="tab-badge" id="badgeReviewCount">۰</span>
+        </button>
+      </nav>
+
+      <!-- ====================================================================
+           بخش ۱: برنامه هفتگی تعاملی
+           ==================================================================== -->
+      <section id="panel-schedule" class="tab-panel active" role="tabpanel">
+        <div class="print-only-header">
+          <h2>برنامه هفتگی کلاس‌ها — دبیرستان دوره اول دخترانه سادات</h2>
+        </div>
+
+        <div class="card">
+          <div class="section-header no-print">
+            <div class="section-title-wrap">
+              <h2>برنامه هفتگی کلاسی</h2>
+              <p>روی هر درس کلیک کنید تا تکلیف یا یادداشت جدید برای آن ثبت کنید یا موارد فعال را ببینید.</p>
+            </div>
+            <div class="toolbar">
+              <button id="btnPrintSchedule" class="btn btn-outline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span>چاپ تمیز برنامه</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="dayFilterPills" class="day-filter-pills no-print" aria-label="فیلتر روزهای هفته">
+            <!-- توسط جاوااسکریپت پر می‌شود -->
+          </div>
+
+          <div class="schedule-table-wrap">
+            <table class="schedule-table" aria-label="جدول برنامه هفتگی">
+              <thead>
+                <tr>
+                  <th>روز هفته</th>
+                  <th>زنگ اول</th>
+                  <th>زنگ دوم</th>
+                  <th>زنگ سوم</th>
+                  <th>زنگ چهارم / فوق‌برنامه</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleTableBody">
+                <!-- ردیف‌ها با جاوااسکریپت رندر می‌شوند -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="schedule-legend no-print">
+            <span>نکته: عدد بنفش روی هر درس نشان‌دهنده تعداد تکالیف یا یادداشت‌های انجام‌نشده آن درس است.</span>
+            <span>چهارشنبه شامل ۳ زنگ اصلی به همراه زنگ چهارم «فوق‌برنامه / نسل نو» است.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           بخش ۲: مدیریت تکالیف و یادداشت‌ها
+           ==================================================================== -->
+      <section id="panel-homework" class="tab-panel" role="tabpanel">
+        <div class="homework-layout">
+          <!-- فرم افزودن تکلیف / یادداشت -->
+          <div class="card">
+            <div class="section-header" style="margin-bottom: 14px;">
+              <div class="section-title-wrap">
+                <h2>ثبت تکلیف یا یادداشت</h2>
+                <p>اطلاعات به‌صورت خودکار در مرورگر ذخیره می‌شود.</p>
+              </div>
+            </div>
+
+            <form id="homeworkForm" class="form-grid">
+              <div class="field col-12">
+                <label for="hwTitle">عنوان *</label>
+                <input id="hwTitle" class="input" type="text" required placeholder="مثلاً: حل تمرین‌های صفحه ۴۲ کتاب" />
+              </div>
+
+              <div class="field col-6">
+                <label for="hwSubject">درس *</label>
+                <select id="hwSubject" class="select" required></select>
+              </div>
+
+              <div class="field col-6">
+                <label for="hwType">نوع</label>
+                <select id="hwType" class="select">
+                  <option value="تکلیف">تکلیف</option>
+                  <option value="یادداشت کلاسی">یادداشت کلاسی</option>
+                  <option value="پروژه">پروژه</option>
+                </select>
+              </div>
+
+              <div class="field col-6">
+                <label for="hwDueDate">مهلت تحویل</label>
+                <input id="hwDueDate" class="input ltr-iso" type="date" />
+              </div>
+
+              <div class="field col-6">
+                <label for="hwPriority">اولویت</label>
+                <select id="hwPriority" class="select">
+                  <option value="کم">کم</option>
+                  <option value="متوسط" selected>متوسط</option>
+                  <option value="فوری">فوری</option>
+                </select>
+              </div>
+
+              <div class="field col-12">
+                <label for="hwDesc">توضیحات</label>
+                <textarea id="hwDesc" class="textarea" placeholder="نکات کلیدی معلم، شماره صفحات یا منابع..."></textarea>
+              </div>
+
+              <div class="col-12" style="display:flex; gap:8px;">
+                <button type="submit" class="btn btn-primary" style="flex:1;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  <span>افزودن به لیست</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- لیست و فیلترها -->
+          <div class="card">
+            <div class="section-header">
+              <div class="section-title-wrap">
+                <h2>لیست تکالیف و یادداشت‌ها</h2>
+                <p id="homeworkSummarySub">مدیریت وضعیت و پیشرفت هفتگی</p>
+              </div>
+            </div>
+
+            <div class="progress-box">
+              <div class="progress-top">
+                <span>پیشرفت تکالیف ثبت‌شده</span>
+                <span id="hwProgressLabel">۰ از ۰ تکمیل‌شده (۰٪)</span>
+              </div>
+              <div class="progress-track">
+                <div id="hwProgressFill" class="progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="filters-bar">
+              <input id="hwSearch" class="input" type="search" placeholder="جست‌وجو در عنوان یا توضیحات..." aria-label="جست‌وجو در تکالیف" />
+              <select id="hwFilterSubject" class="select" aria-label="فیلتر بر اساس درس">
+                <option value="all">همه درس‌ها</option>
+              </select>
+              <select id="hwFilterStatus" class="select" aria-label="فیلتر بر اساس وضعیت">
+                <option value="all">همه وضعیت‌ها</option>
+                <option value="pending">فقط انجام‌نشده</option>
+                <option value="completed">فقط انجام‌شده</option>
+              </select>
+            </div>
+
+            <div id="homeworkListContainer" class="homework-list">
+              <!-- آیتم‌ها با جاوااسکریپت رندر می‌شوند -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           بخش ۳: برنامه‌ساز هوشمند امتحانات
+           ==================================================================== -->
+      <section id="panel-exams" class="tab-panel" role="tabpanel">
+        <div class="print-only-header">
+          <h2>برنامه امتحانی پیشنهادی — دبیرستان دوره اول دخترانه سادات</h2>
+        </div>
+
+        <div class="exam-grid">
+          <!-- جدول برنامه امتحانی پیشنهادی و ویرایش تاریخ -->
+          <div class="card">
+            <div class="section-header no-print">
+              <div class="section-title-wrap">
+                <h2>برنامه امتحانی پیشنهادی</h2>
+                <p>تاریخ امتحان واقعی و ضریب سختی هر درس را تنظیم کنید تا برنامه مرور هوشمند ساخته شود.</p>
+              </div>
+              <div class="toolbar">
+                <button id="btnResetSuggestedExams" class="btn btn-outline btn-sm" title="بازنشانی تاریخ‌های پیشنهادی">
+                  تاریخ‌های پیشنهادی
+                </button>
+                <button id="btnPrintExams" class="btn btn-outline btn-sm">
+                  چاپ جدول امتحانات
+                </button>
+              </div>
+            </div>
+
+            <div class="exam-table-wrap">
+              <table class="exam-table">
+                <thead>
+                  <tr>
+                    <th>فعال</th>
+                    <th>نام درس</th>
+                    <th>تاریخ امتحان</th>
+                    <th>ضریب سختی</th>
+                  </tr>
+                </thead>
+                <tbody id="examTableBody">
+                  <!-- ردیف‌های ۱۵ درس با جاوااسکریپت پر می‌شوند -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- تایم‌لاین مرور هوشمند -->
+          <div class="card exam-timeline-col">
+            <div class="section-header">
+              <div class="section-title-wrap">
+                <h2>برنامه مرور هوشمند</h2>
+                <p>تقسیم خودکار مراحل مطالعه بر اساس فاصله تا امتحان و سختی درس</p>
+              </div>
+              <div class="toolbar">
+                <button id="btnRegenerateReviews" class="btn btn-accent btn-sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                  <span>بازتولید هوشمند</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="toolbar" style="margin-bottom: 14px;">
+              <select id="reviewFilter" class="select" style="max-width: 220px;" aria-label="فیلتر جلسات مرور">
+                <option value="all">همه جلسات مرور</option>
+                <option value="pending">فقط مرورهای باقی‌مانده</option>
+                <option value="done">فقط مرورهای تکمیل‌شده</option>
+              </select>
+            </div>
+
+            <div id="reviewTimelineContainer">
+              <!-- تایم‌لاین روزانه مرور -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    ساخته‌شده با عشق برای دانش‌آموزان پرتلاش «دبیرستان دوره اول دخترانه سادات» — ذخیره‌سازی کاملاً آفلاین و امن در مرورگر شما
+  </footer>
+
+  <!-- ========================================================================
+       مودال ثبت سریع از روی برنامه هفتگی / ویرایش تکلیف
+       ======================================================================== -->
+  <div id="taskModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">ثبت سریع تکلیف / یادداشت</h3>
+        <button id="btnCloseModal" class="btn btn-ghost icon-btn" aria-label="بستن پنجره">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- لیست موارد فعال همین درس در حالت کلیک از جدول -->
+      <div id="modalSubjectTasksWrap" style="display:none;">
+        <p style="font-size:0.82rem; font-weight:700; color:var(--text-secondary); margin-bottom:8px;">
+          موارد فعال ثبت‌شده برای این درس:
+        </p>
+        <div id="modalExistingList" class="modal-existing-list"></div>
+      </div>
+
+      <form id="modalTaskForm" class="form-grid">
+        <input type="hidden" id="modalEditId" value="" />
+
+        <div class="field col-12">
+          <label for="modalTaskTitle">عنوان *</label>
+          <input id="modalTaskTitle" class="input" type="text" required placeholder="عنوان تکلیف یا یادداشت..." />
+        </div>
+
+        <div class="field col-6">
+          <label for="modalTaskSubject">درس *</label>
+          <select id="modalTaskSubject" class="select" required></select>
+        </div>
+
+        <div class="field col-6">
+          <label for="modalTaskType">نوع</label>
+          <select id="modalTaskType" class="select">
+            <option value="تکلیف">تکلیف</option>
+            <option value="یادداشت کلاسی">یادداشت کلاسی</option>
+            <option value="پروژه">پروژه</option>
+          </select>
+        </div>
+
+        <div class="field col-6">
+          <label for="modalTaskDueDate">مهلت تحویل</label>
+          <input id="modalTaskDueDate" class="input ltr-iso" type="date" />
+        </div>
+
+        <div class="field col-6">
+          <label for="modalTaskPriority">اولویت</label>
+          <select id="modalTaskPriority" class="select">
+            <option value="کم">کم</option>
+            <option value="متوسط">متوسط</option>
+            <option value="فوری">فوری</option>
+          </select>
+        </div>
+
+        <div class="field col-12">
+          <label for="modalTaskDesc">توضیحات</label>
+          <textarea id="modalTaskDesc" class="textarea" placeholder="توضیحات تکمیلی..."></textarea>
+        </div>
+
+        <div class="col-12" style="display:flex; justify-content:flex-end; gap:10px; margin-top:4px;">
+          <button type="button" id="btnCancelModal" class="btn btn-outline">انصراف</button>
+          <button type="submit" id="btnSubmitModal" class="btn btn-primary">ذخیره تغییرات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- کانتینر پیام‌های Toast -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       منطق جاوااسکریپت اپلیکیشن
+       ======================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         ۱. داده‌های مرجع برنامه هفتگی و دروس مدرسه سادات
+         ---------------------------------------------------------------------- */
+      const STORAGE_KEY = 'sadat_school_planner_v1';
+
+      const WEEKLY_SCHEDULE = [
+        {
+          dayKey: 'sat',
+          dayName: 'شنبه',
+          periods: [
+            { index: 1, subject: 'زبان', extra: false },
+            { index: 2, subject: 'کار و فناوری', extra: false },
+            { index: 3, subject: 'زبان', extra: false },
+            { index: 4, subject: 'قرآن', extra: false }
+          ]
+        },
+        {
+          dayKey: 'sun',
+          dayName: 'یکشنبه',
+          periods: [
+            { index: 1, subject: 'مطالعات', extra: false },
+            { index: 2, subject: 'عربی', extra: false },
+            { index: 3, subject: 'مطالعات', extra: false },
+            { index: 4, subject: 'ورزش', extra: false }
+          ]
+        },
+        {
+          dayKey: 'mon',
+          dayName: 'دوشنبه',
+          periods: [
+            { index: 1, subject: 'زیست', extra: false },
+            { index: 2, subject: 'ریاضی', extra: false },
+            { index: 3, subject: 'شیمی', extra: false },
+            { index: 4, subject: 'تفکر و پژوهش', extra: false }
+          ]
+        },
+        {
+          dayKey: 'tue',
+          dayName: 'سه‌شنبه',
+          periods: [
+            { index: 1, subject: 'فیزیک', extra: false },
+            { index: 2, subject: 'دینی', extra: false },
+            { index: 3, subject: 'فارسی', extra: false },
+            { index: 4, subject: 'هنر', extra: false }
+          ]
+        },
+        {
+          dayKey: 'wed',
+          dayName: 'چهارشنبه',
+          periods: [
+            { index: 1, subject: 'ریاضی', extra: false },
+            { index: 2, subject: 'فارسی', extra: false },
+            { index: 3, subject: 'ریاضی', extra: false },
+            { index: 4, subject: 'نسل نو', extra: true }
+          ]
+        }
+      ];
+
+      // فهرست کامل ۱۵ درس برنامه هفتگی
+      const ALL_SUBJECTS = [
+        'زبان', 'کار و فناوری', 'قرآن', 'مطالعات', 'عربی',
+        'ورزش', 'زیست', 'ریاضی', 'شیمی', 'تفکر و پژوهش',
+        'فیزیک', 'دینی', 'فارسی', 'هنر', 'نسل نو'
+      ];
+
+      // ضریب سختی پیش‌فرض برای الگوریتم برنامه‌ساز هوشمند امتحانات
+      const DEFAULT_EXAM_META = [
+        { subject: 'ریاضی', difficulty: 5, offsetDays: 6, active: true },
+        { subject: 'فیزیک', difficulty: 5, offsetDays: 9, active: true },
+        { subject: 'شیمی', difficulty: 4, offsetDays: 12, active: true },
+        { subject: 'زیست', difficulty: 4, offsetDays: 14, active: true },
+        { subject: 'عربی', difficulty: 4, offsetDays: 16, active: true },
+        { subject: 'زبان', difficulty: 3, offsetDays: 18, active: true },
+        { subject: 'فارسی', difficulty: 3, offsetDays: 20, active: true },
+        { subject: 'مطالعات', difficulty: 3, offsetDays: 22, active: true },
+        { subject: 'دینی', difficulty: 2, offsetDays: 24, active: true },
+        { subject: 'قرآن', difficulty: 2, offsetDays: 25, active: true },
+        { subject: 'تفکر و پژوهش', difficulty: 2, offsetDays: 26, active: true },
+        { subject: 'کار و فناوری', difficulty: 2, offsetDays: 27, active: true },
+        { subject: 'نسل نو', difficulty: 2, offsetDays: 28, active: true },
+        { subject: 'هنر', difficulty: 1, offsetDays: 29, active: true },
+        { subject: 'ورزش', difficulty: 1, offsetDays: 30, active: true }
+      ];
+
+      /* ----------------------------------------------------------------------
+         ۲. توابع کمکی تاریخ، اعداد فارسی و امنیت
+         ---------------------------------------------------------------------- */
+      function getTodayISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function addDaysISO(isoDate, days) {
+        const [y, m, d] = isoDate.split('-').map(Number);
+        const dt = new Date(y, m - 1, d + days);
+        const ny = dt.getFullYear();
+        const nm = String(dt.getMonth() + 1).padStart(2, '0');
+        const nd = String(dt.getDate()).padStart(2, '0');
+        return `${ny}-${nm}-${nd}`;
+      }
+
+      function diffDaysISO(fromISO, toISO) {
+        const [y1, m1, d1] = fromISO.split('-').map(Number);
+        const [y2, m2, d2] = toISO.split('-').map(Number);
+        const t1 = new Date(y1, m1 - 1, d1).getTime();
+        const t2 = new Date(y2, m2 - 1, d2).getTime();
+        return Math.round((t2 - t1) / 86400000);
+      }
+
+      function toPersianDigits(input) {
+        const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return String(input).replace(/\d/g, (d) => persianDigits[Number(d)]);
+      }
+
+      function formatJalali(isoDate, options = { weekday: false }) {
+        if (!isoDate) return 'بدون تاریخ';
+        try {
+          const [y, m, d] = isoDate.split('-').map(Number);
+          const dt = new Date(y, m - 1, d);
+          const fmtOptions = options.weekday
+            ? { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }
+            : { year: 'numeric', month: 'short', day: 'numeric' };
+          return new Intl.DateTimeFormat('fa-IR-u-ca-persian', fmtOptions).format(dt);
+        } catch {
+          return isoDate;
+        }
+      }
+
+      function escapeHTML(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function uid() {
+        return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      /* ----------------------------------------------------------------------
+         ۳. وضعیت مرکزی برنامه (State) و ذخیره‌سازی
+         ---------------------------------------------------------------------- */
+      let state = loadInitialState();
+      let selectedScheduleDay = 'all';
+      let saveTimeout = null;
+
+      function createDefaultExams() {
+        const today = getTodayISO();
+        return DEFAULT_EXAM_META.map((item) => ({
+          subject: item.subject,
+          examDate: addDaysISO(today, item.offsetDays),
+          difficulty: item.difficulty,
+          active: item.active
+        }));
+      }
+
+      function createSampleHomeworks() {
+        const today = getTodayISO();
+        return [
+          {
+            id: uid(),
+            title: 'حل تمرین‌های فصل ۳ (معادلات خطی)',
+            subject: 'ریاضی',
+            dueDate: addDaysISO(today, 2),
+            priority: 'فوری',
+            type: 'تکلیف',
+            description: 'تمرین‌های ۱ تا ۵ صفحه ۴۸ در دفتر ریاضی نوشته شود.',
+            completed: false,
+            createdAt: Date.now()
+          },
+          {
+            id: uid(),
+            title: 'خلاصه‌برداری درس ساختار سلول',
+            subject: 'زیست',
+            dueDate: addDaysISO(today, 3),
+            priority: 'متوسط',
+            type: 'یادداشت کلاسی',
+            description: 'رسم نمودار اجزای سلول گیاهی و جانوری به همراه نکات کلاسی.',
+            completed: false,
+            createdAt: Date.now() - 1000
+          },
+          {
+            id: uid(),
+            title: 'طراحی الگوریتم ساده با اسکرچ',
+            subject: 'کار و فناوری',
+            dueDate: addDaysISO(today, 5),
+            priority: 'کم',
+            type: 'پروژه',
+            description: 'ارسال فایل پروژه در جلسه آینده کارگاه.',
+            completed: true,
+            createdAt: Date.now() - 2000
+          },
+          {
+            id: uid(),
+            title: 'نوشتن ۵ جمله با گرامر Present Continuous',
+            subject: 'زبان',
+            dueDate: addDaysISO(today, 1),
+            priority: 'متوسط',
+            type: 'تکلیف',
+            description: 'استفاده از واژگان جدید درس دوم کتاب کار.',
+            completed: false,
+            createdAt: Date.now() - 3000
+          }
+        ];
+      }
+
+      function loadInitialState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              return {
+                theme: parsed.theme === 'dark' ? 'dark' : 'light',
+                homeworks: Array.isArray(parsed.homeworks) ? parsed.homeworks : [],
+                exams: Array.isArray(parsed.exams) && parsed.exams.length ? parsed.exams : createDefaultExams(),
+                reviews: Array.isArray(parsed.reviews) ? parsed.reviews : []
+              };
+            }
+          }
+        } catch (err) {
+          console.warn('خطا در خواندن اطلاعات ذخیره‌شده:', err);
+        }
+
+        // اولین اجرا: ساخت داده‌های نمونه و برنامه مرور اولیه
+        const initialExams = createDefaultExams();
+        return {
+          theme: 'light',
+          homeworks: createSampleHomeworks(),
+          exams: initialExams,
+          reviews: buildSmartReviews(initialExams, [])
+        };
+      }
+
+      function persistState() {
+        const pill = document.getElementById('autosaveStatus');
+        const text = document.getElementById('autosaveText');
+        if (pill && text) {
+          pill.classList.add('saving');
+          text.textContent = 'در حال ذخیره...';
+        }
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error('خطا در ذخیره‌سازی:', err);
+          showToast('فضای ذخیره‌سازی مرورگر پر شده است.');
+        }
+
+        clearTimeout(saveTimeout);
+        saveTimeout = setTimeout(() => {
+          if (pill && text) {
+            pill.classList.remove('saving');
+            const now = new Date();
+            const hh = toPersianDigits(String(now.getHours()).padStart(2, '0'));
+            const mm = toPersianDigits(String(now.getMinutes()).padStart(2, '0'));
+            text.textContent = `ذخیره خودکار (${hh}:${mm})`;
+          }
+        }, 380);
+      }
+
+      /* ----------------------------------------------------------------------
+         ۴. الگوریتم تولید خودکار برنامه مرور هوشمند امتحانات
+         ---------------------------------------------------------------------- */
+      function buildSmartReviews(examsList, existingReviews = []) {
+        const today = getTodayISO();
+        // حفظ وضعیت تیک‌خوردگی جلسات مشابه قبلی
+        const doneLookup = new Map();
+        existingReviews.forEach((r) => {
+          if (r.done) doneLookup.set(`${r.subject}__${r.stageKey}`, true);
+        });
+
+        const generated = [];
+
+        examsList.forEach((exam) => {
+          if (!exam.active || !exam.examDate) return;
+
+          const daysLeft = diffDaysISO(today, exam.examDate);
+          if (daysLeft < 0) return; // امتحان گذشته
+
+          if (daysLeft === 0) {
+            const key = 'exam_day';
+            generated.push({
+              id: `${exam.subject}__${key}`,
+              stageKey: key,
+              subject: exam.subject,
+              examDate: exam.examDate,
+              date: today,
+              stageTitle: 'مرور طلایی صبح امتحان',
+              description: 'مرور سریع فرمول‌ها، خلاصه‌ها و حفظ آرامش پیش از جلسه امتحان.',
+              done: Boolean(doneLookup.get(`${exam.subject}__${key}`))
+            });
+            return;
+          }
+
+          // تعریف مراحل مرور بر اساس ضریب سختی (۱ تا ۵)
+          let stages = [];
+          if (exam.difficulty >= 4) {
+            stages = [
+              { key: 'read', ratio: 0.78, title: 'بازخوانی اولیه و خلاصه‌برداری', desc: 'مطالعه دقیق کتاب درسی، جزوه و علامت‌گذاری نکات کلیدی.' },
+              { key: 'practice', ratio: 0.52, title: 'حل تمرین تشریحی و مثال‌های مهم', desc: 'تمرین گام‌به‌گام مسائل استاندارد و رفع اشکال مباحث دشوار.' },
+              { key: 'quiz', ratio: 0.28, title: 'تست‌زنی و حل نمونه سؤال امتحانی', desc: 'سنجش تسلط روی مباحث با سؤالات پرتکرار.' },
+              { key: 'mock', ratio: 0.08, title: 'جمع‌بندی و آزمون شبیه‌سازی‌شده', desc: 'مرور خلاصه‌ها و شبیه‌سازی شرایط واقعی امتحان (۱ روز مانده).' }
+            ];
+          } else if (exam.difficulty === 3) {
+            stages = [
+              { key: 'read', ratio: 0.72, title: 'بازخوانی اولیه و مرور جزوه', desc: 'مرور مفاهیم اصلی و یادداشت‌برداری نکات مهم.' },
+              { key: 'practice', ratio: 0.38, title: 'حل تمرین و نمونه سؤال', desc: 'مرور سؤالات کتاب و تمرین‌های برگزیده.' },
+              { key: 'mock', ratio: 0.08, title: 'جمع‌بندی و آزمون شبیه‌سازی‌شده', desc: 'مرور نهایی و اطمینان از آمادگی کامل.' }
+            ];
+          } else {
+            stages = [
+              { key: 'read', ratio: 0.65, title: 'مرور مفاهیم و نکات اصلی', desc: 'مطالعه کامل سرفصل‌ها و نکات کاربردی درس.' },
+              { key: 'mock', ratio: 0.1, title: 'جمع‌بندی سریع و آمادگی نهایی', desc: 'مرور کوتاه شب امتحان و تمرین نهایی.' }
+            ];
+          }
+
+          const windowDays = Math.max(1, daysLeft - 1);
+          const usedOffsets = new Set();
+
+          // محاسبه روز مناسب هر مرحله از انتها به ابتدا تا مرحله آخر همیشه نزدیک امتحان باشد
+          for (let i = stages.length - 1; i >= 0; i--) {
+            const st = stages[i];
+            let offsetFromToday;
+
+            if (i === stages.length - 1) {
+              // آخرین مرحله همیشه ۱ روز قبل امتحان (یا امروز اگر ۱ روز مانده)
+              offsetFromToday = Math.max(0, daysLeft - 1);
+            } else {
+              offsetFromToday = Math.max(0, Math.round(windowDays * (1 - st.ratio)));
+              while (usedOffsets.has(offsetFromToday) && offsetFromToday > 0) {
+                offsetFromToday--;
+              }
+            }
+
+            usedOffsets.add(offsetFromToday);
+            const sessionDate = addDaysISO(today, offsetFromToday);
+
+            generated.push({
+              id: `${exam.subject}__${st.key}`,
+              stageKey: st.key,
+              subject: exam.subject,
+              examDate: exam.examDate,
+              date: sessionDate,
+              stageTitle: st.title,
+              description: st.desc,
+              done: Boolean(doneLookup.get(`${exam.subject}__${st.key}`))
+            });
+          }
+        });
+
+        // مرتب‌سازی زمانی جلسات مرور
+        generated.sort((a, b) => a.date.localeCompare(b.date) || a.subject.localeCompare(b.subject, 'fa'));
+        return generated;
+      }
+
+      /* ----------------------------------------------------------------------
+         ۵. مدیریت تم و پیام Toast
+         ---------------------------------------------------------------------- */
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const iconSun = document.getElementById('iconSun');
+        const iconMoon = document.getElementById('iconMoon');
+        if (theme === 'dark') {
+          iconSun.style.display = 'block';
+          iconMoon.style.display = 'none';
+        } else {
+          iconSun.style.display = 'none';
+          iconMoon.style.display = 'block';
+        }
+      }
+
+      function showToast(message) {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(6px)';
+          toast.style.transition = 'all 0.2s ease';
+          setTimeout(() => toast.remove(), 220);
+        }, 2800);
+      }
+
+      /* ----------------------------------------------------------------------
+         ۶. رندر بخش‌های رابط کاربری
+         ---------------------------------------------------------------------- */
+      function populateSubjectSelects() {
+        const selectIds = ['hwSubject', 'modalTaskSubject'];
+        selectIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.innerHTML = ALL_SUBJECTS.map((s) => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join('');
+        });
+
+        const filterEl = document.getElementById('hwFilterSubject');
+        if (filterEl) {
+          const current = filterEl.value || 'all';
+          filterEl.innerHTML = `<option value="all">همه درس‌ها</option>` +
+            ALL_SUBJECTS.map((s) => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join('');
+          filterEl.value = current;
+        }
+      }
+
+      function renderSummaryStats() {
+        const today = getTodayISO();
+        document.getElementById('statTodayDate').textContent = formatJalali(today, { weekday: false });
+
+        const activeTasks = state.homeworks.filter((h) => !h.completed).length;
+        document.getElementById('statActiveTasks').textContent = `${toPersianDigits(activeTasks)} مورد`;
+        document.getElementById('badgeHomeworkCount').textContent = toPersianDigits(activeTasks);
+
+        // نزدیک‌ترین امتحان آینده
+        const upcomingExams = state.exams
+          .filter((e) => e.active && e.examDate && diffDaysISO(today, e.examDate) >= 0)
+          .sort((a, b) => a.examDate.localeCompare(b.examDate));
+
+        const nextExamEl = document.getElementById('statNextExam');
+        if (upcomingExams.length) {
+          const next = upcomingExams[0];
+          const days = diffDaysISO(today, next.examDate);
+          const dayText = days === 0 ? 'امروز!' : `${toPersianDigits(days)} روز دیگر`;
+          nextExamEl.textContent = `${next.subject} (${dayText})`;
+        } else {
+          nextExamEl.textContent = 'ثبت نشده';
+        }
+
+        // پیشرفت مرور امتحانات
+        const totalRev = state.reviews.length;
+        const doneRev = state.reviews.filter((r) => r.done).length;
+        const pct = totalRev ? Math.round((doneRev / totalRev) * 100) : 0;
+        document.getElementById('statReviewProgress').textContent = `${toPersianDigits(pct)}٪`;
+        document.getElementById('badgeReviewCount').textContent = toPersianDigits(totalRev - doneRev);
+      }
+
+      /* --- رندر بخش ۱: برنامه هفتگی --- */
+      function renderDayFilterPills() {
+        const wrap = document.getElementById('dayFilterPills');
+        const options = [{ key: 'all', label: 'همه روزها' }, ...WEEKLY_SCHEDULE.map((d) => ({ key: d.dayKey, label: d.dayName }))];
+        wrap.innerHTML = options.map((opt) => `
+          <button type="button" class="filter-pill ${selectedScheduleDay === opt.key ? 'active' : ''}" data-day-filter="${opt.key}">
+            ${escapeHTML(opt.label)}
+          </button>
+        `).join('');
+      }
+
+      function renderScheduleTable() {
+        const tbody = document.getElementById('scheduleTableBody');
+        // شمارش تکالیف فعال هر درس
+        const activeCounts = {};
+        state.homeworks.forEach((hw) => {
+          if (!hw.completed) {
+            activeCounts[hw.subject] = (activeCounts[hw.subject] || 0) + 1;
+          }
+        });
+
+        const visibleDays = selectedScheduleDay === 'all'
+          ? WEEKLY_SCHEDULE
+          : WEEKLY_SCHEDULE.filter((d) => d.dayKey === selectedScheduleDay);
+
+        tbody.innerHTML = visibleDays.map((day) => {
+          const isWed = day.dayKey === 'wed';
+          const cellsHtml = day.periods.map((period) => {
+            const count = activeCounts[period.subject] || 0;
+            const badgeHtml = count > 0
+              ? `<span class="task-dot-badge" title="${toPersianDigits(count)} تکلیف فعال">${toPersianDigits(count)}</span>`
+              : `<span class="task-plus-hint" aria-hidden="true">+</span>`;
+
+            return `
+              <td>
+                <button type="button" class="subject-tile ${period.extra ? 'extra-period' : ''}"
+                  data-subject="${escapeHTML(period.subject)}"
+                  data-day="${escapeHTML(day.dayName)}"
+                  data-period="${period.index}">
+                  <span class="subject-name-wrap">
+                    <span class="subject-name">${escapeHTML(period.subject)}</span>
+                    ${period.extra
+                      ? `<span class="extra-badge">فوق‌برنامه / نسل نو</span>`
+                      : `<span class="subject-meta">زنگ ${toPersianDigits(period.index)}</span>`
+                    }
+                  </span>
+                  ${badgeHtml}
+                </button>
+              </td>
+            `;
+          }).join('');
+
+          return `
+            <tr>
+              <td class="day-cell">
+                ${escapeHTML(day.dayName)}
+                <span class="day-cell-sub">${isWed ? '۳ زنگ + فوق‌برنامه' : '۴ زنگ آموزشی'}</span>
+              </td>
+              ${cellsHtml}
+            </tr>
+          `;
+        }).join('');
+      }
+
+      /* --- رندر بخش ۲: مدیریت تکالیف و یادداشت‌ها --- */
+      function renderHomeworks() {
+        const searchVal = document.getElementById('hwSearch').value.trim().toLowerCase();
+        const subjectFilter = document.getElementById('hwFilterSubject').value;
+        const statusFilter = document.getElementById('hwFilterStatus').value;
+
+        // نوار پیشرفت کل
+        const total = state.homeworks.length;
+        const done = state.homeworks.filter((h) => h.completed).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        document.getElementById('hwProgressLabel').textContent =
+          `${toPersianDigits(done)} از ${toPersianDigits(total)} تکمیل‌شده (${toPersianDigits(pct)}٪)`;
+        document.getElementById('hwProgressFill').style.width = `${pct}%`;
+
+        // اعمال فیلترها
+        const filtered = state.homeworks
+          .filter((hw) => {
+            if (subjectFilter !== 'all' && hw.subject !== subjectFilter) return false;
+            if (statusFilter === 'pending' && hw.completed) return false;
+            if (statusFilter === 'completed' && !hw.completed) return false;
+            if (searchVal) {
+              const haystack = `${hw.title} ${hw.description} ${hw.subject}`.toLowerCase();
+              if (!haystack.includes(searchVal)) return false;
+            }
+            return true;
+          })
+          .sort((a, b) => Number(a.completed) - Number(b.completed) || b.createdAt - a.createdAt);
+
+        const container = document.getElementById('homeworkListContainer');
+
+        if (!filtered.length) {
+          const isCompletelyEmpty = state.homeworks.length === 0;
+          container.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <h3>${isCompletelyEmpty ? 'هنوز تکلیفی ثبت نشده است' : 'موردی با این فیلتر پیدا نشد'}</h3>
+              <p>${isCompletelyEmpty
+                ? 'اولین تکلیف یا یادداشت کلاسی خود را از فرم کنار صفحه ثبت کنید.'
+                : 'فیلترها یا عبارت جست‌وجو را تغییر دهید تا همه موارد نمایش داده شوند.'}</p>
+              ${!isCompletelyEmpty
+                ? `<button type="button" id="btnResetHwFilters" class="btn btn-outline btn-sm">پاک کردن فیلترها</button>`
+                : `<button type="button" id="btnFocusHwInput" class="btn btn-primary btn-sm">ثبت اولین تکلیف</button>`}
+            </div>
+          `;
+          return;
+        }
+
+        const priorityClassMap = { 'کم': 'badge-low', 'متوسط': 'badge-medium', 'فوری': 'badge-urgent' };
+
+        container.innerHTML = filtered.map((hw) => `
+          <article class="hw-item ${hw.completed ? 'completed' : ''}" data-hw-id="${escapeHTML(hw.id)}">
+            <button type="button" class="custom-check ${hw.completed ? 'checked' : ''}" data-action="toggle-hw" aria-label="تغییر وضعیت انجام">
+              ${hw.completed ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+            </button>
+
+            <div class="hw-body">
+              <div class="hw-top-row">
+                <div class="hw-title">${escapeHTML(hw.title)}</div>
+                <div class="hw-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" data-action="edit-hw" title="ویرایش">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-action="delete-hw" title="حذف" style="color: var(--danger);">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="badges-row">
+                <span class="badge badge-subject">${escapeHTML(hw.subject)}</span>
+                <span class="badge badge-type">${escapeHTML(hw.type)}</span>
+                <span class="badge ${priorityClassMap[hw.priority] || 'badge-low'}">اولویت: ${escapeHTML(hw.priority)}</span>
+                ${hw.dueDate ? `<span class="badge badge-date">مهلت: ${escapeHTML(formatJalali(hw.dueDate))}</span>` : ''}
+              </div>
+
+              ${hw.description ? `<p class="hw-desc">${escapeHTML(hw.description)}</p>` : ''}
+            </div>
+          </article>
+        `).join('');
+      }
+
+      /* --- رندر بخش ۳: برنامه امتحانی و تایم‌لاین مرور --- */
+      function renderExamsTable() {
+        const tbody = document.getElementById('examTableBody');
+        const sorted = [...state.exams].sort((a, b) => (a.examDate || '9999').localeCompare(b.examDate || '9999'));
+
+        tbody.innerHTML = sorted.map((exam) => `
+          <tr data-exam-subject="${escapeHTML(exam.subject)}">
+            <td>
+              <input type="checkbox" class="exam-active-cb" ${exam.active ? 'checked' : ''} aria-label="فعال بودن امتحان ${escapeHTML(exam.subject)}" />
+            </td>
+            <td style="font-weight:700;">${escapeHTML(exam.subject)}</td>
+            <td>
+              <input type="date" class="exam-date-input ltr-iso" value="${escapeHTML(exam.examDate || '')}" ${!exam.active ? 'disabled' : ''} />
+              <span class="exam-jalali-sub">${exam.active && exam.examDate ? escapeHTML(formatJalali(exam.examDate)) : 'غیرفعال'}</span>
+            </td>
+            <td>
+              <select class="difficulty-select" ${!exam.active ? 'disabled' : ''} aria-label="ضریب سختی ${escapeHTML(exam.subject)}">
+                <option value="1" ${exam.difficulty === 1 ? 'selected' : ''}>۱ - بسیار ساده</option>
+                <option value="2" ${exam.difficulty === 2 ? 'selected' : ''}>۲ - ساده</option>
+                <option value="3" ${exam.difficulty === 3 ? 'selected' : ''}>۳ - متوسط</option>
+                <option value="4" ${exam.difficulty === 4 ? 'selected' : ''}>۴ - چالشی</option>
+                <option value="5" ${exam.difficulty === 5 ? 'selected' : ''}>۵ - بسیار مهم/سخت</option>
+              </select>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      function renderReviewTimeline() {
+        const filter = document.getElementById('reviewFilter').value;
+        const container = document.getElementById('reviewTimelineContainer');
+        const today = getTodayISO();
+
+        const filtered = state.reviews.filter((r) => {
+          if (filter === 'pending' && r.done) return false;
+          if (filter === 'done' && !r.done) return false;
+          return true;
+        });
+
+        if (!filtered.length) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <h3>برنامه مروری برای نمایش وجود ندارد</h3>
+              <p>تاریخ امتحانات فعال را بررسی کنید یا روی دکمه بازتولید هوشمند کلیک کنید.</p>
+              <button type="button" id="btnEmptyRegenerate" class="btn btn-accent btn-sm">تولید برنامه مرور</button>
+            </div>
+          `;
+          return;
+        }
+
+        // گروه‌بندی جلسات بر اساس روز
+        const groups = new Map();
+        filtered.forEach((rev) => {
+          if (!groups.has(rev.date)) groups.set(rev.date, []);
+          groups.get(rev.date).push(rev);
+        });
+
+        let html = '';
+        groups.forEach((items, dateISO) => {
+          const diff = diffDaysISO(today, dateISO);
+          const dayLabel = diff === 0
+            ? 'امروز'
+            : diff === 1
+              ? 'فردا'
+              : formatJalali(dateISO, { weekday: true });
+
+          html += `
+            <div class="timeline-day-group">
+              <div class="timeline-day-header">
+                <span>${escapeHTML(dayLabel)}</span>
+                <span style="font-size:0.76rem; opacity:0.85;">${escapeHTML(formatJalali(dateISO))}</span>
+              </div>
+              ${items.map((rev) => `
+                <div class="review-card ${rev.done ? 'done' : ''}" data-review-id="${escapeHTML(rev.id)}">
+                  <button type="button" class="custom-check ${rev.done ? 'checked' : ''}" data-action="toggle-review" aria-label="تکمیل جلسه مرور">
+                    ${rev.done ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                  </button>
+                  <div style="flex:1; min-width:0;">
+                    <div class="review-title">${escapeHTML(rev.subject)} — ${escapeHTML(rev.stageTitle)}</div>
+                    <div class="review-sub">${escapeHTML(rev.description)} (امتحان: ${escapeHTML(formatJalali(rev.examDate))})</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        });
+
+        container.innerHTML = html;
+      }
+
+      function renderAll() {
+        renderSummaryStats();
+        renderDayFilterPills();
+        renderScheduleTable();
+        renderHomeworks();
+        renderExamsTable();
+        renderReviewTimeline();
+      }
+
+      /* ----------------------------------------------------------------------
+         ۷. مدیریت مودال (ثبت سریع از جدول + ویرایش تکلیف)
+         ---------------------------------------------------------------------- */
+      const modalBackdrop = document.getElementById('taskModalBackdrop');
+      const modalTitleEl = document.getElementById('modalTitle');
+      const modalSubjectTasksWrap = document.getElementById('modalSubjectTasksWrap');
+      const modalExistingList = document.getElementById('modalExistingList');
+      const modalEditId = document.getElementById('modalEditId');
+
+      function openSubjectQuickModal(subject, dayName) {
+        modalEditId.value = '';
+        modalTitleEl.textContent = `درس ${subject} (${dayName})`;
+        document.getElementById('btnSubmitModal').textContent = 'افزودن به لیست';
+
+        document.getElementById('modalTaskTitle').value = '';
+        document.getElementById('modalTaskSubject').value = subject;
+        document.getElementById('modalTaskType').value = 'تکلیف';
+        document.getElementById('modalTaskDueDate').value = addDaysISO(getTodayISO(), 2);
+        document.getElementById('modalTaskPriority').value = 'متوسط';
+        document.getElementById('modalTaskDesc').value = '';
+
+        // نمایش موارد فعال فعلی همین درس
+        renderModalExistingForSubject(subject);
+        modalBackdrop.classList.add('open');
+        document.getElementById('modalTaskTitle').focus();
+      }
+
+      function renderModalExistingForSubject(subject) {
+        const items = state.homeworks.filter((h) => h.subject === subject && !h.completed);
+        if (!items.length) {
+          modalSubjectTasksWrap.style.display = 'none';
+          return;
+        }
+        modalSubjectTasksWrap.style.display = 'block';
+        modalExistingList.innerHTML = items.map((item) => `
+          <div class="modal-mini-item">
+            <span><strong>${escapeHTML(item.type)}:</strong> ${escapeHTML(item.title)}</span>
+            <button type="button" class="btn btn-outline btn-sm" data-modal-complete="${escapeHTML(item.id)}">انجام شد ✓</button>
+          </div>
+        `).join('');
+      }
+
+      function openEditHomeworkModal(hwId) {
+        const hw = state.homeworks.find((h) => h.id === hwId);
+        if (!hw) return;
+
+        modalEditId.value = hw.id;
+        modalTitleEl.textContent = 'ویرایش تکلیف / یادداشت';
+        document.getElementById('btnSubmitModal').textContent = 'ذخیره تغییرات';
+        modalSubjectTasksWrap.style.display = 'none';
+
+        document.getElementById('modalTaskTitle').value = hw.title;
+        document.getElementById('modalTaskSubject').value = hw.subject;
+        document.getElementById('modalTaskType').value = hw.type;
+        document.getElementById('modalTaskDueDate').value = hw.dueDate || '';
+        document.getElementById('modalTaskPriority').value = hw.priority;
+        document.getElementById('modalTaskDesc').value = hw.description || '';
+
+        modalBackdrop.classList.add('open');
+        document.getElementById('modalTaskTitle').focus();
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove('open');
+      }
+
+      /* ----------------------------------------------------------------------
+         ۸. رویدادها (Event Listeners)
+         ---------------------------------------------------------------------- */
+      function bindEvents() {
+        // تعویض تب‌ها
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-tab');
+            document.querySelectorAll('.tab-btn').forEach((b) => {
+              b.classList.remove('active');
+              b.setAttribute('aria-selected', 'false');
+            });
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+
+            document.querySelectorAll('.tab-panel').forEach((panel) => {
+              panel.classList.toggle('active', panel.id === `panel-${target}`);
+            });
+          });
+        });
+
+        // تغییر تم روشن/تیره
+        document.getElementById('btnThemeToggle').addEventListener('click', () => {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          applyTheme(state.theme);
+          persistState();
+        });
+
+        // فیلتر روز در برنامه هفتگی
+        document.getElementById('dayFilterPills').addEventListener('click', (e) => {
+          const pill = e.target.closest('[data-day-filter]');
+          if (!pill) return;
+          selectedScheduleDay = pill.getAttribute('data-day-filter');
+          renderDayFilterPills();
+          renderScheduleTable();
+        });
+
+        // کلیک روی خانه جدول برنامه هفتگی
+        document.getElementById('scheduleTableBody').addEventListener('click', (e) => {
+          const tile = e.target.closest('.subject-tile');
+          if (!tile) return;
+          openSubjectQuickModal(tile.getAttribute('data-subject'), tile.getAttribute('data-day'));
+        });
+
+        // چاپ برنامه هفتگی
+        document.getElementById('btnPrintSchedule').addEventListener('click', () => {
+          document.body.className = 'print-mode-schedule';
+          window.print();
+        });
+
+        // چاپ برنامه امتحانات
+        document.getElementById('btnPrintExams').addEventListener('click', () => {
+          document.body.className = 'print-mode-exams';
+          window.print();
+        });
+
+        // افزودن تکلیف از فرم اصلی
+        document.getElementById('homeworkForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('hwTitle').value.trim();
+          if (!title) return;
+
+          state.homeworks.unshift({
+            id: uid(),
+            title,
+            subject: document.getElementById('hwSubject').value,
+            type: document.getElementById('hwType').value,
+            dueDate: document.getElementById('hwDueDate').value,
+            priority: document.getElementById('hwPriority').value,
+            description: document.getElementById('hwDesc').value.trim(),
+            completed: false,
+            createdAt: Date.now()
+          });
+
+          e.target.reset();
+          document.getElementById('hwDueDate').value = addDaysISO(getTodayISO(), 2);
+          document.getElementById('hwPriority').value = 'متوسط';
+          persistState();
+          renderAll();
+          showToast('تکلیف / یادداشت با موفقیت ثبت شد.');
+        });
+
+        // فیلتر و جست‌وجوی تکالیف
+        ['hwSearch', 'hwFilterSubject', 'hwFilterStatus'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', renderHomeworks);
+          document.getElementById(id).addEventListener('change', renderHomeworks);
+        });
+
+        // عملیات لیست تکالیف (تیک، ویرایش، حذف و دکمه‌های Empty State)
+        document.getElementById('homeworkListContainer').addEventListener('click', (e) => {
+          if (e.target.id === 'btnResetHwFilters') {
+            document.getElementById('hwSearch').value = '';
+            document.getElementById('hwFilterSubject').value = 'all';
+            document.getElementById('hwFilterStatus').value = 'all';
+            renderHomeworks();
+            return;
+          }
+          if (e.target.id === 'btnFocusHwInput') {
+            document.getElementById('hwTitle').focus();
+            return;
+          }
+
+          const card = e.target.closest('.hw-item');
+          if (!card) return;
+          const id = card.getAttribute('data-hw-id');
+          const actionBtn = e.target.closest('[data-action]');
+          if (!actionBtn) return;
+
+          const action = actionBtn.getAttribute('data-action');
+          if (action === 'toggle-hw') {
+            const target = state.homeworks.find((h) => h.id === id);
+            if (target) {
+              target.completed = !target.completed;
+              persistState();
+              renderAll();
+            }
+          } else if (action === 'edit-hw') {
+            openEditHomeworkModal(id);
+          } else if (action === 'delete-hw') {
+            state.homeworks = state.homeworks.filter((h) => h.id !== id);
+            persistState();
+            renderAll();
+            showToast('مورد انتخاب‌شده حذف شد.');
+          }
+        });
+
+        // تغییرات جدول امتحانات (تاریخ، سختی، فعال/غیرفعال)
+        document.getElementById('examTableBody').addEventListener('change', (e) => {
+          const row = e.target.closest('tr[data-exam-subject]');
+          if (!row) return;
+          const subject = row.getAttribute('data-exam-subject');
+          const exam = state.exams.find((x) => x.subject === subject);
+          if (!exam) return;
+
+          if (e.target.classList.contains('exam-active-cb')) {
+            exam.active = e.target.checked;
+          } else if (e.target.classList.contains('exam-date-input')) {
+            exam.examDate = e.target.value;
+          } else if (e.target.classList.contains('difficulty-select')) {
+            exam.difficulty = Number(e.target.value);
+          }
+
+          state.reviews = buildSmartReviews(state.exams, state.reviews);
+          persistState();
+          renderSummaryStats();
+          renderExamsTable();
+          renderReviewTimeline();
+        });
+
+        // بازتولید هوشمند و بازنشانی تاریخ‌های پیشنهادی
+        document.getElementById('btnRegenerateReviews').addEventListener('click', () => {
+          state.reviews = buildSmartReviews(state.exams, state.reviews);
+          persistState();
+          renderSummaryStats();
+          renderReviewTimeline();
+          showToast('برنامه مرور هوشمند بر اساس تاریخ‌های فعلی بروزرسانی شد.');
+        });
+
+        document.getElementById('btnResetSuggestedExams').addEventListener('click', () => {
+          state.exams = createDefaultExams();
+          state.reviews = buildSmartReviews(state.exams, []);
+          persistState();
+          renderAll();
+          showToast('برنامه امتحانی پیشنهادی بازنشانی شد.');
+        });
+
+        document.getElementById('reviewFilter').addEventListener('change', renderReviewTimeline);
+
+        // تیک زدن جلسات مرور
+        document.getElementById('reviewTimelineContainer').addEventListener('click', (e) => {
+          if (e.target.id === 'btnEmptyRegenerate') {
+            state.reviews = buildSmartReviews(state.exams, state.reviews);
+            persistState();
+            renderSummaryStats();
+            renderReviewTimeline();
+            return;
+          }
+
+          const card = e.target.closest('.review-card');
+          if (!card) return;
+          const btn = e.target.closest('[data-action="toggle-review"]');
+          if (!btn) return;
+
+          const revId = card.getAttribute('data-review-id');
+          const rev = state.reviews.find((r) => r.id === revId);
+          if (rev) {
+            rev.done = !rev.done;
+            persistState();
+            renderSummaryStats();
+            renderReviewTimeline();
+          }
+        });
+
+        // رویدادهای مودال
+        document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+        document.getElementById('btnCancelModal').addEventListener('click', closeModal);
+        modalBackdrop.addEventListener('click', (e) => {
+          if (e.target === modalBackdrop) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeModal();
+        });
+
+        modalExistingList.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-modal-complete]');
+          if (!btn) return;
+          const id = btn.getAttribute('data-modal-complete');
+          const hw = state.homeworks.find((h) => h.id === id);
+          if (hw) {
+            hw.completed = true;
+            persistState();
+            renderAll();
+            renderModalExistingForSubject(hw.subject);
+            showToast('تکلیف به عنوان انجام‌شده علامت خورد.');
+          }
+        });
+
+        document.getElementById('modalTaskForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('modalTaskTitle').value.trim();
+          if (!title) return;
+
+          const editId = modalEditId.value;
+          const payload = {
+            title,
+            subject: document.getElementById('modalTaskSubject').value,
+            type: document.getElementById('modalTaskType').value,
+            dueDate: document.getElementById('modalTaskDueDate').value,
+            priority: document.getElementById('modalTaskPriority').value,
+            description: document.getElementById('modalTaskDesc').value.trim()
+          };
+
+          if (editId) {
+            const existing = state.homeworks.find((h) => h.id === editId);
+            if (existing) Object.assign(existing, payload);
+            showToast('تغییرات با موفقیت ذخیره شد.');
+          } else {
+            state.homeworks.unshift({
+              id: uid(),
+              ...payload,
+              completed: false,
+              createdAt: Date.now()
+            });
+            showToast(`تکلیف برای درس «${payload.subject}» ثبت شد.`);
+          }
+
+          persistState();
+          renderAll();
+          closeModal();
+        });
+
+        // خروجی پشتیبان JSON
+        document.getElementById('btnExportJson').addEventListener('click', () => {
+          const exportPayload = {
+            app: 'SadatSchoolPlanner',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            data: state
+          };
+          const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `sadat-planner-backup-${getTodayISO()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('فایل پشتیبان JSON دانلود شد.');
+        });
+
+        // ورودی پشتیبان JSON
+        document.getElementById('inputImportJson').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              const incoming = parsed.data ? parsed.data : parsed;
+              if (!incoming || !Array.isArray(incoming.homeworks) || !Array.isArray(incoming.exams)) {
+                throw new Error('ساختار فایل پشتیبان معتبر نیست.');
+              }
+
+              state = {
+                theme: incoming.theme === 'dark' ? 'dark' : 'light',
+                homeworks: incoming.homeworks,
+                exams: incoming.exams,
+                reviews: Array.isArray(incoming.reviews) ? incoming.reviews : buildSmartReviews(incoming.exams, [])
+              };
+
+              applyTheme(state.theme);
+              persistState();
+              renderAll();
+              showToast('اطلاعات با موفقیت از فایل پشتیبان بازیابی شد.');
+            } catch (err) {
+              console.error(err);
+              showToast('خطا: فایل انتخاب‌شده معتبر نیست.');
+            } finally {
+              e.target.value = '';
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         ۹. راه‌اندازی اولیه اپلیکیشن
+         ---------------------------------------------------------------------- */
+      function init() {
+        applyTheme(state.theme);
+        populateSubjectSelects();
+        document.getElementById('hwDueDate').value = addDaysISO(getTodayISO(), 2);
+        persistState();
+        bindEvents();
+        renderAll();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
